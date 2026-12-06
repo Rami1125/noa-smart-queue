@@ -17,7 +17,7 @@ export const setupStatus = createServerFn({ method: "GET" }).handler(async () =>
 
 /** First-run only: creates the first admin when none exists. */
 export const setupFirstAdmin = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ name: z.string().trim().min(2).max(60), pin }).parse(d))
+  .validator((d) => z.object({ name: z.string().trim().min(2).max(60), pin }).parse(d))
   .handler(async ({ data }) => {
     const { count } = await db()
       .from("staff_users")
@@ -35,7 +35,7 @@ export const setupFirstAdmin = createServerFn({ method: "POST" })
   });
 
 export const adminData = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ token }).parse(d))
+  .validator((d) => z.object({ token }).parse(d))
   .handler(async ({ data }) => {
     await requireStaff(data.token, "admin");
     const [b, c, s, d, st, a] = await Promise.all([
@@ -74,7 +74,7 @@ export const adminData = createServerFn({ method: "POST" })
   });
 
 export const createStaff = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         token,
@@ -105,7 +105,7 @@ export const createStaff = createServerFn({ method: "POST" })
   });
 
 export const setActive = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         token,
@@ -132,7 +132,7 @@ export const setActive = createServerFn({ method: "POST" })
   });
 
 export const setBranchActive = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         token,
@@ -152,7 +152,7 @@ export const setBranchActive = createServerFn({ method: "POST" })
   });
 
 export const createDevice = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         token,
@@ -197,7 +197,7 @@ const catalogSchema = z.object({
 });
 
 export const saveCatalogSettings = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ token, settings: catalogSchema }).parse(d))
+  .validator((d) => z.object({ token, settings: catalogSchema }).parse(d))
   .handler(async ({ data }) => {
     const me = await requireStaff(data.token, "admin");
     await db()
@@ -212,7 +212,7 @@ export const saveCatalogSettings = createServerFn({ method: "POST" })
   });
 
 export const testCatalog = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ token, settings: catalogSchema }).parse(d))
+  .validator((d) => z.object({ token, settings: catalogSchema }).parse(d))
   .handler(async ({ data }) => {
     await requireStaff(data.token, "admin");
     return testCatalogConnection(data.settings);

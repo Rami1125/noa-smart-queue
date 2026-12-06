@@ -17,7 +17,7 @@ export const getPublicBranches = createServerFn({ method: "GET" }).handler(async
 });
 
 export const getKioskConfig = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({ device: z.string().max(128).optional(), branch: z.string().max(40).optional() })
       .parse(d),
@@ -72,7 +72,7 @@ export const getKioskConfig = createServerFn({ method: "POST" })
   });
 
 export const issueTicket = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         device: tok,
@@ -148,7 +148,7 @@ async function requestByToken(token: string) {
 }
 
 export const getCustomerList = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ token: tok }).parse(d))
+  .validator((d) => z.object({ token: tok }).parse(d))
   .handler(async ({ data }) => {
     const r = await requestByToken(data.token);
     if (!r) return null;
@@ -176,7 +176,7 @@ async function editable(token: string) {
 }
 
 export const addListItem = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ token: tok, item: itemSchema }).parse(d))
+  .validator((d) => z.object({ token: tok, item: itemSchema }).parse(d))
   .handler(async ({ data }) => {
     const r = await editable(data.token);
     const { count } = await db()
@@ -200,7 +200,7 @@ export const addListItem = createServerFn({ method: "POST" })
   });
 
 export const updateListItem = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({ token: tok, itemId: z.string().uuid(), quantity: z.number().min(0).max(100000) })
       .parse(d),
@@ -217,7 +217,7 @@ export const updateListItem = createServerFn({ method: "POST" })
   });
 
 export const getDisplay = createServerFn({ method: "GET" })
-  .inputValidator((d) => z.object({ branch: z.string().min(1).max(40) }).parse(d))
+  .validator((d) => z.object({ branch: z.string().min(1).max(40) }).parse(d))
   .handler(async ({ data }) => getDisplayState(data.branch));
 
 export const getCatalogAvailability = createServerFn({ method: "GET" }).handler(async () => {
@@ -236,7 +236,7 @@ export const getCatalogAvailability = createServerFn({ method: "GET" }).handler(
 });
 
 export const consultNoa = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         question: z.string().trim().min(1).max(600),

@@ -7,18 +7,18 @@ import { assertBranch, audit, db, loginWithPin, logout, requireStaff } from "./c
 const token = z.string().min(16).max(128);
 
 export const staffLogin = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ pin: z.string().regex(/^\d{6,8}$/) }).parse(d))
+  .validator((d) => z.object({ pin: z.string().regex(/^\d{6,8}$/) }).parse(d))
   .handler(async ({ data }) => loginWithPin(data.pin));
 
 export const staffLogout = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ token }).parse(d))
+  .validator((d) => z.object({ token }).parse(d))
   .handler(async ({ data }) => {
     await logout(data.token);
     return { ok: true };
   });
 
 export const staffMe = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ token }).parse(d))
+  .validator((d) => z.object({ token }).parse(d))
   .handler(async ({ data }) => {
     try {
       const s = await requireStaff(data.token);
@@ -35,7 +35,7 @@ export const staffMe = createServerFn({ method: "POST" })
   });
 
 export const staffBoard = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ token, branchId: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ token, branchId: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
     const s = await requireStaff(data.token);
     assertBranch(s, data.branchId);
@@ -95,7 +95,7 @@ async function counterBranch(counterId: string) {
 }
 
 export const callNext = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ token, counterId: z.string().uuid() }).parse(d))
+  .validator((d) => z.object({ token, counterId: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
     const s = await requireStaff(data.token);
     assertBranch(s, await counterBranch(data.counterId));
@@ -122,7 +122,7 @@ const transitions: Record<string, { from: string[]; to: string; event: string }>
 };
 
 export const ticketAction = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         token,
@@ -175,7 +175,7 @@ export const ticketAction = createServerFn({ method: "POST" })
   });
 
 export const ticketDetails = createServerFn({ method: "POST" })
-  .inputValidator((d) =>
+  .validator((d) =>
     z
       .object({
         token,
