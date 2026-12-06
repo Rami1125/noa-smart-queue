@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Noa Smart Queue
+- All DB access goes through server functions using the admin client; tables have RLS on with no client policies. Why: PIN-based staff auth, not Supabase auth.
+- Ticket numbers come only from SQL `issue_ticket`/`call_next` (atomic, per-branch daily counter). Why: no duplicates under concurrency.
+- Staff calls carry a session token validated by `requireStaff`; agents limited via `assertBranch`. Why: branch isolation.
+- Catalog/coverage come only from the Google Sheets settings (`system_settings.catalog_source`); never hardcode product data.
