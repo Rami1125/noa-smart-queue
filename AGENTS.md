@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Noa Smart Queue
+
 - All DB access goes through server functions using the admin client; tables have RLS on with no client policies. Why: PIN-based staff auth, not Supabase auth.
 - Ticket numbers come only from SQL `issue_ticket`/`call_next` (atomic, per-branch daily counter). Why: no duplicates under concurrency.
 - Staff calls carry a session token validated by `requireStaff`; agents limited via `assertBranch`. Why: branch isolation.

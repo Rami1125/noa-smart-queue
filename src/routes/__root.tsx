@@ -83,18 +83,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Noa Smart Queue | ח. סבן חומרי בניין" },
-      { name: "description", content: "מערכת תורים חכמה עם נועה AI – ח. סבן חומרי בניין (1994) בע\"מ" },
-      { name: "author", content: "Lovable" },
+      {
+        name: "description",
+        content: 'מערכת תורים חכמה עם נועה AI – ח. סבן חומרי בניין (1994) בע"מ',
+      },
+      { name: "author", content: 'ח. סבן חומרי בניין (1994) בע"מ' },
       { property: "og:title", content: "Noa Smart Queue | ח. סבן" },
       { property: "og:description", content: "מערכת תורים חכמה עם נועה AI" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,

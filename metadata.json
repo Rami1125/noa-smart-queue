@@ -1,0 +1,6 @@
+{
+  "name": "Noa Smart Queue",
+  "description": "מערכת תורים חכמה עם נועה AI – ח. סבן חומרי בניין (1994) בע\"מ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -18,7 +18,7 @@ export function Brand({ subtitle }: { subtitle?: string }) {
       <BrandMark />
       <div className="leading-tight">
         <div className="text-lg font-black text-primary">ח. סבן חומרי בניין</div>
-        <div className="text-xs text-muted-foreground">{subtitle ?? "(1994) בע\"מ"}</div>
+        <div className="text-xs text-muted-foreground">{subtitle ?? '(1994) בע"מ'}</div>
       </div>
     </div>
   );

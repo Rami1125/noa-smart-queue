@@ -6,9 +6,13 @@ const KEY = "noa_staff_token";
 export function useStaffToken() {
   const [token, setToken] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
-  useEffect(() => { setToken(localStorage.getItem(KEY)); setReady(true); }, []);
+  useEffect(() => {
+    setToken(localStorage.getItem(KEY));
+    setReady(true);
+  }, []);
   const save = useCallback((t: string | null) => {
-    if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY);
+    if (t) localStorage.setItem(KEY, t);
+    else localStorage.removeItem(KEY);
     setToken(t);
   }, []);
   return { token, ready, save };

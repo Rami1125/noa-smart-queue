@@ -169,17 +169,50 @@
   }
 }
 
-@utility bg-gradient-primary { background-image: var(--gradient-primary); }
-@utility bg-gradient-sky { background-image: var(--gradient-sky); }
-@utility shadow-elegant { box-shadow: var(--shadow-elegant); }
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+@utility bg-gradient-sky {
+  background-image: var(--gradient-sky);
+}
+@utility shadow-elegant {
+  box-shadow: var(--shadow-elegant);
+}
 
 @keyframes call-flash {
-  0%, 100% { transform: scale(1); }
-  20% { transform: scale(1.06); }
-  40% { transform: scale(0.98); }
-  60% { transform: scale(1.04); }
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.06);
+  }
+  40% {
+    transform: scale(0.98);
+  }
+  60% {
+    transform: scale(1.04);
+  }
 }
-@utility animate-call { animation: call-flash 1.6s ease-in-out 2; }
-@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@utility animate-fade-up { animation: fade-up 0.35s ease-out both; }
-@media (prefers-reduced-motion: reduce) { .animate-call, .animate-fade-up { animation: none; } }
+@utility animate-call {
+  animation: call-flash 1.6s ease-in-out 2;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-call,
+  .animate-fade-up {
+    animation: none;
+  }
+}
